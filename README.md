@@ -16,7 +16,7 @@
 
 - FRP 가로형(Cross-flow) 충진식 세정탑, 처리풍량 1,800 ㎥/min
 - 본체 L8,050 × W3,925 × H3,255 (FRP 12t), 액체탱크 33㎥
-- GAS IN/OUT F.F 1900A, 충진층 PP MULTY 3920W ×2단, 데미스터 ×2
+- GAS IN/OUT F.F 1900A, 충진층 PP MULTY 3920W ×2단, 데미스터 ×1
 - 순환펌프 2EA → 라이저 → 지붕 헤더 → SPRAY INLET F.F 150A ×4
 - 지붕 핸드레일 SGP Ø48.6, H=1,080 (후방 4,460 구역)
 
