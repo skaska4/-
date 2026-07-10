@@ -3,6 +3,9 @@
 납품 도면 3매를 기반으로 만든 인터랙티브 3D 근사 모델입니다.
 
 - **`acid-scrubber-3d.html`** — 브라우저에서 바로 열면 됩니다 (Three.js 내장, 오프라인 동작).
+- **`fan-enclosure-review.html`** — ACID FAN 모터 방음 엔클로저 적용 검토서.
+- **`motor-enclosure-3d.html`** — 검토서 그림 4(개념 단면 ①~⑦)의 인터랙티브 3D 모델.
+  정면도·측면도·평면도 뷰 프리셋, 단면 절개(전면 ½), 지붕 패널 개방 애니메이션 포함.
 
 ## 원본 도면 (P3 PH-4 PROJECT)
 
