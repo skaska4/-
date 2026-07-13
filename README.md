@@ -1,3 +1,9 @@
+# 엔지니어링 문서 모음
+
+- **`astm-d5868-frp-overlay-specimens.html`** — ASTM D5868 랩전단 시편 제작 사양.
+  접착제 시편(Group A)과 FRP 오버레이 대조군 시편(Group B, 겹침부 상·하면 랩핑 /
+  양 측면 개방) 치수 도면·패널 재단 계획·시험 조건 포함.
+
 # ACID SCRUBBER ACDS 3F908 (1800CMM) A TYPE — 3D 모델
 
 납품 도면 3매를 기반으로 만든 인터랙티브 3D 근사 모델입니다.

@@ -1,0 +1,414 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>ASTM D5868 랩전단 시편 제작 사양 — 접착제 vs FRP 오버레이</title>
+<style>
+  :root{
+    --bg:#faf9f4; --card:#ffffff; --ink:#242a30; --muted:#5c656d; --line:#ddd9cc;
+    --accent:#a97b12; --data:#0b87a1; --data-soft:rgba(11,135,161,.18);
+    --warn-bg:#faf3e2; --warn-line:#e3ce9d;
+    --sv-plate:#ccd2d8; --sv-plate2:#bcc4cc; --sv-plate-line:#7c868f;
+    --sv-frp:#dcbc6a; --sv-frp-line:#a5842f; --sv-adh:#d95f4c;
+    --mono:"SF Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+    --sans:-apple-system,"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#12181f; --card:#171e26; --ink:#e8e5dc; --muted:#98a2ab; --line:#2a333d;
+      --accent:#d8a52c; --data:#0d97b2; --data-soft:rgba(13,151,178,.25);
+      --warn-bg:#251f10; --warn-line:#4d3f1a;
+      --sv-plate:#4c565f; --sv-plate2:#414a53; --sv-plate-line:#8b959e;
+      --sv-frp:#a3873e; --sv-frp-line:#d3b264; --sv-adh:#d95f4c; }
+  }
+  :root[data-theme="dark"]{ --bg:#12181f; --card:#171e26; --ink:#e8e5dc; --muted:#98a2ab; --line:#2a333d;
+      --accent:#d8a52c; --data:#0d97b2; --data-soft:rgba(13,151,178,.25);
+      --warn-bg:#251f10; --warn-line:#4d3f1a;
+      --sv-plate:#4c565f; --sv-plate2:#414a53; --sv-plate-line:#8b959e;
+      --sv-frp:#a3873e; --sv-frp-line:#d3b264; --sv-adh:#d95f4c; }
+  :root[data-theme="light"]{ --bg:#faf9f4; --card:#ffffff; --ink:#242a30; --muted:#5c656d; --line:#ddd9cc;
+      --accent:#a97b12; --data:#0b87a1; --data-soft:rgba(11,135,161,.18);
+      --warn-bg:#faf3e2; --warn-line:#e3ce9d;
+      --sv-plate:#ccd2d8; --sv-plate2:#bcc4cc; --sv-plate-line:#7c868f;
+      --sv-frp:#dcbc6a; --sv-frp-line:#a5842f; --sv-adh:#d95f4c; }
+
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 72px}
+
+  header.doc{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:28px;background:var(--card)}
+  header.doc .top{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  header.doc .cell{padding:12px 18px;border-right:1px solid var(--line);flex:1;min-width:180px}
+  header.doc .cell:last-child{border-right:0}
+  .eyebrow{font:600 10px/1.3 var(--mono);letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+  header.doc h1{margin:2px 0 0;font-size:21px;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+  header.doc h1 em{font-style:normal;color:var(--accent)}
+  .kv{font:500 12px/1.6 var(--mono);color:var(--muted)}
+  header.doc .sum{padding:14px 18px;font-size:14px}
+  header.doc .sum b{color:var(--accent)}
+
+  h2{font-size:16.5px;margin:44px 0 4px;padding-top:14px;border-top:2px solid var(--ink);letter-spacing:-.01em}
+  h2 .no{font:700 12px var(--mono);color:var(--accent);margin-right:8px}
+  h3{font-size:13.5px;margin:22px 0 6px}
+  p{margin:8px 0;font-size:13.8px;max-width:72ch}
+  ol.step{font-size:13.5px;padding-left:22px;max-width:72ch}
+  ol.step li{margin:6px 0}
+  ul.pt{font-size:13.5px;padding-left:20px;max-width:72ch}
+  ul.pt li{margin:5px 0}
+  small.src{display:block;margin-top:6px;font:400 11px var(--mono);color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+
+  table.spec{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card);
+    border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  table.spec caption{caption-side:top;text-align:left;font:600 11px var(--mono);
+    letter-spacing:.1em;color:var(--muted);padding:0 0 6px;text-transform:uppercase}
+  table.spec td,table.spec th{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.spec tr:last-child td{border-bottom:0}
+  table.spec td:first-child{color:var(--muted);white-space:nowrap;width:38%}
+  table.spec td:last-child{font-family:var(--mono);font-size:11.5px;font-variant-numeric:tabular-nums}
+  table.list{width:100%;border-collapse:collapse;font-size:12.8px;background:var(--card);
+    border:1px solid var(--line)}
+  table.list th{background:var(--data-soft);font-size:11.5px;text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+  table.list td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.list tr:last-child td{border-bottom:0}
+  .tblwrap{overflow-x:auto}
+
+  figure{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font:500 11px/1.5 var(--mono);color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  figcaption b{color:var(--accent)}
+
+  .callout{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:6px;
+    padding:10px 14px;font-size:13px;max-width:76ch;margin:12px 0}
+  .callout b{color:var(--accent)}
+
+  /* SVG 공통 */
+  .pl{fill:var(--sv-plate);stroke:var(--sv-plate-line);stroke-width:1}
+  .pl2{fill:var(--sv-plate2);stroke:var(--sv-plate-line);stroke-width:1}
+  .ov{fill:var(--sv-frp);stroke:var(--sv-frp-line);stroke-width:1.2;fill-opacity:.9}
+  .adh{fill:var(--sv-adh);stroke:none}
+  .dim{stroke:var(--muted);stroke-width:1;fill:none}
+  .ext{stroke:var(--muted);stroke-width:.7;fill:none;stroke-dasharray:none;opacity:.8}
+  .dsh{stroke:var(--muted);stroke-width:1;fill:none;stroke-dasharray:5 4}
+  .cut{stroke:var(--data);stroke-width:1.2;fill:none;stroke-dasharray:7 5}
+  .hl{stroke:var(--sv-adh);stroke-width:2.5;fill:none}
+  text.d{font:500 10.5px var(--mono);fill:var(--muted)}
+  text.lb{font:600 11px var(--sans);fill:var(--ink)}
+  text.lbm{font:500 10.5px var(--sans);fill:var(--muted)}
+  text.lba{font:600 11px var(--sans);fill:var(--accent)}
+  .mid{text-anchor:middle}.endt{text-anchor:end}
+</style>
+
+<div class="wrap">
+
+<header class="doc">
+  <div class="top">
+    <div class="cell" style="flex:2.2">
+      <div class="eyebrow">Specimen Fabrication Spec · Lap Shear</div>
+      <h1>ASTM D5868 랩전단 시편 제작 사양 — <em>접착제 vs FRP 오버레이 대조군</em></h1>
+    </div>
+    <div class="cell">
+      <div class="eyebrow">Doc / Rev</div>
+      <div class="kv">SPC-D5868-OV-01 · Rev.0<br>2026-07-13</div>
+    </div>
+    <div class="cell">
+      <div class="eyebrow">근거 규격</div>
+      <div class="kv">ASTM D5868 / D1002<br>D5573 (파괴모드)</div>
+    </div>
+  </div>
+  <div class="sum">
+    구조용 접착제의 랩전단 강도(<b>Group A</b>, ASTM D5868 표준 시편)를 재래식 FRP 조인트 공법인
+    <b>핸드레이업 오버레이(Group B)</b>와 직접 비교하기 위한 시편 제작 사양. 오버레이는 겹침부를
+    상·하면과 길이방향으로 감싸되, <b>양 측면(폭방향 절단면)에는 오버레이가 없어야 하므로</b>
+    광폭 패널로 적층 후 스트립으로 재단하는 방식을 적용한다.
+  </div>
+</header>
+
+<!-- ───────────────────────── 1. 시험 매트릭스 ───────────────────────── -->
+<h2><span class="no">1</span>목적 및 시험 매트릭스</h2>
+<p>
+동일한 모재(FRP 적층판)·동일한 겹침 형상에서 조인트를 만드는 방법만 달리하여,
+접착제 조인트와 FRP 오버레이 조인트의 인장-전단 파괴하중을 비교한다.
+두 그룹 모두 겹침부 공칭 치수는 ASTM D5868의 25.4 × 25.4 mm를 그대로 사용해
+결과를 같은 기준면적(645.16 mm²)으로 환산할 수 있게 한다.
+</p>
+<div class="tblwrap">
+<table class="list">
+  <tr><th style="width:14%">그룹</th><th style="width:30%">조인트 방식</th><th>겹침면 처리</th><th style="width:16%">수량</th></tr>
+  <tr><td><b>A</b> (시험군)</td><td>구조용 접착제 단독</td><td>접착제 도포, 접착층 두께 관리(쉼/유리비드)</td><td>n ≥ 5</td></tr>
+  <tr><td><b>B</b> (대조군)</td><td>FRP 오버레이 단독</td><td>구조용 접착제 <b>불사용</b> — 적층수지 웨팅만 (§3 가정 참조)</td><td>n ≥ 5</td></tr>
+</table>
+</div>
+<div class="callout">
+  <b>가정(확인 요망):</b> 대조군 B는 "오버레이 공법 자체"의 성능을 보는 것이므로 겹침면에는
+  구조용 접착제를 넣지 않고, 오버레이 적층 시 사용하는 수지의 웨팅/퍼티 충전만 허용하는 것으로
+  설정했다. 만약 현장 공법이 "접착 + 오버레이 병용"이라면 그룹 C(병용)를 추가하면 된다.
+  오버레이 적층 사양(예: CSM 450 g/m² × 3 ply)도 실제 현장 오버레이 사양과 일치시켜야
+  비교가 의미를 가진다.
+</div>
+
+<!-- ───────────────────────── 2. Group A ───────────────────────── -->
+<h2><span class="no">2</span>Group A — ASTM D5868 표준 접착 시편</h2>
+<p>
+ASTM D5868의 단일 겹침(single-lap) 시편을 그대로 따른다. 모재 25.4 × 101.6 mm,
+겹침 길이 25.4 mm, 전장 177.8 mm. FRP 모재 공칭 두께 2.5 mm (실측 기록).
+그립 정렬을 위해 양 끝단에 모재+접착층 두께와 같은 스페이서(엔드탭 또는 지그 심)를 사용한다.
+</p>
+
+<figure>
+<svg viewBox="0 0 660 200" role="img" aria-label="Group A 시편 측면도">
+  <!-- 상부 모재: x 60~364.8 (101.6mm), 하부: 288.6~593.4 -->
+  <rect class="pl"  x="60"    y="80"  width="304.8" height="16"/>
+  <rect class="adh" x="288.6" y="96"  width="76.2"  height="5"/>
+  <rect class="pl2" x="288.6" y="101" width="304.8" height="16"/>
+  <!-- 정렬 스페이서 -->
+  <rect class="dsh" x="60"    y="96"  width="76.2" height="21"/>
+  <rect class="dsh" x="517.2" y="80"  width="76.2" height="21"/>
+  <text class="lbm" x="98"  y="131" text-anchor="middle">정렬 스페이서</text>
+  <text class="lbm" x="555" y="74"  text-anchor="middle">정렬 스페이서</text>
+  <!-- 라벨 -->
+  <text class="lb" x="200" y="74">상부 모재 · FRP 2.5t</text>
+  <text class="lb" x="470" y="112.5" text-anchor="middle" style="font-size:10px">하부 모재 · FRP 2.5t</text>
+  <!-- 접착층 리더 -->
+  <line class="ext" x1="355" y1="98.5" x2="408" y2="148"/>
+  <text class="lba" x="412" y="152">접착층 t_a (TDS에 따라 관리)</text>
+  <!-- 치수: 상판 101.6 -->
+  <line class="ext" x1="60" y1="78" x2="60" y2="54"/><line class="ext" x1="364.8" y1="78" x2="364.8" y2="54"/>
+  <line class="dim" x1="60" y1="58" x2="364.8" y2="58"/>
+  <text class="d mid" x="212.4" y="52">101.6</text>
+  <!-- 치수: 겹침 25.4 -->
+  <line class="ext" x1="288.6" y1="119" x2="288.6" y2="138"/><line class="ext" x1="364.8" y1="119" x2="364.8" y2="138"/>
+  <line class="dim" x1="288.6" y1="134" x2="364.8" y2="134"/>
+  <text class="d mid" x="326.7" y="147">25.4 (겹침)</text>
+  <!-- 치수: 전장 177.8 -->
+  <line class="ext" x1="60" y1="119" x2="60" y2="172"/><line class="ext" x1="593.4" y1="119" x2="593.4" y2="172"/>
+  <line class="dim" x1="60" y1="168" x2="593.4" y2="168"/>
+  <text class="d mid" x="326.7" y="182">177.8 (전장)</text>
+</svg>
+<figcaption><b>Fig.1</b> — Group A 접착 랩전단 시편 측면도 (단위 mm, 두께 방향 과장).
+폭 25.4 mm. 그립 물림 25~38 mm, 스페이서는 모재+접착층 두께와 동일.</figcaption>
+</figure>
+
+<div class="grid2">
+<table class="spec">
+  <caption>Group A 치수</caption>
+  <tr><td>모재 (각 판)</td><td>101.6 × 25.4 × 2.5t mm</td></tr>
+  <tr><td>겹침 길이 / 접착면적</td><td>25.4 mm / 645.16 mm²</td></tr>
+  <tr><td>시편 전장</td><td>177.8 mm</td></tr>
+  <tr><td>접착층 두께</td><td>접착제 TDS 기준 (실측 기록)</td></tr>
+  <tr><td>표면처리</td><td>샌딩(#80~120)+용제 세척 등 TDS 절차</td></tr>
+</table>
+<table class="spec">
+  <caption>모재 공통 사항</caption>
+  <tr><td>재질</td><td>FRP 적층판 (제품과 동일 적층)</td></tr>
+  <tr><td>두께 허용차</td><td>±0.25 mm, 시편별 실측 기록</td></tr>
+  <tr><td>금속 모재 병용 시</td><td>D1002 준용 1.6t, 별도 표면처리</td></tr>
+  <tr><td>재단</td><td>습식 다이아몬드 휠, 버 제거</td></tr>
+</table>
+</div>
+
+<!-- ───────────────────────── 3. Group B ───────────────────────── -->
+<h2><span class="no">3</span>Group B — FRP 오버레이 대조군 시편</h2>
+<p>
+모재 배치(겹침 25.4 mm)는 Group A와 동일하게 하되, 조인트는 겹침부 위·아래 양면에
+핸드레이업 오버레이를 적층하여 형성한다. 오버레이는 겹침 끝단에서 길이방향으로
+양쪽 각각 25 mm 이상 연장하고, 끝단은 8 mm 이상 테이퍼로 마감한다.
+겹침 단차부에는 수지 퍼티 필렛을 두어 유리섬유가 단차에서 들뜨지 않게 한다.
+첨부 사진과 달리 <b>완성 시편의 양 측면에는 오버레이가 감기지 않는다</b> —
+§4의 패널 재단 방식으로 측면은 절단면(개방면)이 된다.
+</p>
+
+<figure>
+<svg viewBox="0 0 660 210" role="img" aria-label="Group B 오버레이 시편 측면도">
+  <!-- 모재 (접착층 없음, 밀착) -->
+  <rect class="pl"  x="60"    y="80" width="304.8" height="16"/>
+  <rect class="pl2" x="288.6" y="96" width="304.8" height="16"/>
+  <!-- 상부 오버레이 -->
+  <path class="ov" d="M212.7,80 L236.7,65 L348,65 L400,81 L416.7,81 L440.7,96 L364.8,96 L364.8,80 Z"/>
+  <!-- 하부 오버레이 -->
+  <path class="ov" d="M212.7,96 L236.7,111 L264,111 L316,127 L416.7,127 L440.7,112 L288.6,112 L288.6,96 Z"/>
+  <!-- 라벨 -->
+  <text class="lb" x="140" y="91.5" style="font-size:10px">모재 (FRP 2.5t)</text>
+  <text class="lba" x="150" y="46">오버레이 t_o ≈ 2.4 (예: CSM450×3)</text>
+  <line class="ext" x1="260" y1="49" x2="310" y2="66"/>
+  <!-- 퍼티 필렛 리더 -->
+  <line class="ext" x1="368" y1="93" x2="470" y2="58"/>
+  <text class="lbm" x="474" y="62">단차부 수지 퍼티 필렛</text>
+  <!-- 치수: 겹침 25.4 / 연장 -->
+  <line class="ext" x1="212.7" y1="113" x2="212.7" y2="152"/>
+  <line class="ext" x1="288.6" y1="129" x2="288.6" y2="152"/>
+  <line class="ext" x1="364.8" y1="129" x2="364.8" y2="152"/>
+  <line class="ext" x1="440.7" y1="129" x2="440.7" y2="152"/>
+  <line class="dim" x1="212.7" y1="148" x2="440.7" y2="148"/>
+  <text class="d mid" x="250.6" y="162">≥25</text>
+  <text class="d mid" x="326.7" y="162">25.4 (겹침)</text>
+  <text class="d mid" x="402.7" y="162">≥25</text>
+  <!-- 오버레이 전장 -->
+  <line class="ext" x1="212.7" y1="78" x2="212.7" y2="30"/><line class="ext" x1="440.7" y1="94" x2="440.7" y2="30"/>
+  <line class="dim" x1="212.7" y1="34" x2="440.7" y2="34"/>
+  <text class="d mid" x="326.7" y="28">오버레이 길이 ≈ 76 (테이퍼 각단 ≥8 포함)</text>
+  <!-- 그립 이격 (좌측) -->
+  <line class="ext" x1="136.2" y1="78" x2="136.2" y2="66"/>
+  <line class="ext" x1="212.7" y1="78" x2="212.7" y2="66"/>
+  <line class="dim" x1="136.2" y1="70" x2="212.7" y2="70"/>
+  <text class="d mid" x="174.5" y="62">≥25 (그립 이격)</text>
+  <rect class="dsh" x="60" y="96" width="76.2" height="16"/>
+  <text class="lbm" x="98" y="91" text-anchor="middle" style="font-size:9.5px">그립부</text>
+  <rect class="dsh" x="517.2" y="80" width="76.2" height="16"/>
+  <text class="lbm" x="555" y="108" text-anchor="middle" style="font-size:9.5px">그립부</text>
+</svg>
+<figcaption><b>Fig.2</b> — Group B 오버레이 시편 측면도 (단위 mm, 두께 방향 과장).
+오버레이는 상·하 양면 대칭 적층 — 하중 편심에 의한 굽힘을 줄이고 사진의 공법과 일치.
+오버레이가 그립 물림부에 닿으면 안 됨(끝단에서 ≥25 mm 이격).</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 660 240" role="img" aria-label="Group B 겹침부 단면도">
+  <!-- 단면: 폭 25.4mm @8px/mm = 203.2px, x 228.4~431.6 -->
+  <rect class="ov"  x="228.4" y="100"   width="203.2" height="19.2"/>
+  <rect class="pl"  x="228.4" y="119.2" width="203.2" height="20"/>
+  <rect class="pl2" x="228.4" y="139.2" width="203.2" height="20"/>
+  <rect class="ov"  x="228.4" y="159.2" width="203.2" height="19.2"/>
+  <!-- 측면 절단면 강조 -->
+  <line class="hl" x1="228.4" y1="100" x2="228.4" y2="178.4"/>
+  <line class="hl" x1="431.6" y1="100" x2="431.6" y2="178.4"/>
+  <line class="ext" x1="226" y1="139" x2="150" y2="139"/>
+  <text class="lba endt" x="146" y="136">절단면 — 측면 오버레이 없음</text>
+  <text class="lbm endt" x="146" y="150">(요구사항: 양 측면 개방)</text>
+  <!-- 층 라벨 -->
+  <line class="ext" x1="433.6" y1="109.6" x2="500" y2="109.6"/><text class="lbm" x="504" y="113">오버레이 t_o</text>
+  <line class="ext" x1="433.6" y1="129.2" x2="500" y2="129.2"/><text class="lbm" x="504" y="132">상부 모재 2.5t</text>
+  <line class="ext" x1="433.6" y1="149.2" x2="500" y2="149.2"/><text class="lbm" x="504" y="152">하부 모재 2.5t</text>
+  <line class="ext" x1="433.6" y1="168.8" x2="500" y2="168.8"/><text class="lbm" x="504" y="172">오버레이 t_o</text>
+  <!-- 폭 치수 -->
+  <line class="ext" x1="228.4" y1="98" x2="228.4" y2="66"/><line class="ext" x1="431.6" y1="98" x2="431.6" y2="66"/>
+  <line class="dim" x1="228.4" y1="70" x2="431.6" y2="70"/>
+  <text class="d mid" x="330" y="62">25.4 (재단 후 폭)</text>
+  <!-- 총두께 -->
+  <line class="ext" x1="228.4" y1="180.4" x2="228.4" y2="208"/><line class="ext" x1="431.6" y1="180.4" x2="431.6" y2="208"/>
+  <line class="dim" x1="228.4" y1="204" x2="431.6" y2="204"/>
+  <text class="d mid" x="330" y="220">겹침부 총두께 ≈ 9.8 (2.5×2 + t_o×2)</text>
+</svg>
+<figcaption><b>Fig.3</b> — Group B 겹침부 횡단면 (Fig.4의 B–B 위치, 단위 mm).
+습식 재단으로 만들어지는 양 측면이 그대로 노출면이 되므로 측면에는 오버레이가 존재하지 않는다.</figcaption>
+</figure>
+
+<div class="grid2">
+<table class="spec">
+  <caption>Group B — 오버레이 사양(예시)</caption>
+  <tr><td>적층 구성</td><td>CSM 450 g/m² × 3 ply (현장 사양에 맞출 것)</td></tr>
+  <tr><td>오버레이 두께 t_o</td><td>≈ 2.4 mm (실측 기록)</td></tr>
+  <tr><td>오버레이 길이</td><td>≈ 76 mm (겹침 25.4 + 양측 ≥25)</td></tr>
+  <tr><td>끝단 테이퍼</td><td>각단 ≥ 8 mm</td></tr>
+  <tr><td>적층 면</td><td>상·하 양면 대칭</td></tr>
+  <tr><td>겹침면</td><td>구조용 접착제 없음 · 수지 웨팅/퍼티 충전</td></tr>
+</table>
+<table class="spec">
+  <caption>Group B — 표면처리 / 양생</caption>
+  <tr><td>모재 표면처리</td><td>오버레이 접촉면 샌딩 #40~80 + 탈지</td></tr>
+  <tr><td>단차부</td><td>수지 퍼티 필렛 시공 후 적층</td></tr>
+  <tr><td>양생</td><td>수지 시스템 규정 조건, 접착제 그룹과 동일 환경</td></tr>
+  <tr><td>후처리</td><td>완전 경화 확인 후 재단 (Barcol 등)</td></tr>
+</table>
+</div>
+
+<!-- ───────────────────────── 4. 패널 제작·재단 ───────────────────────── -->
+<h2><span class="no">4</span>패널 적층 후 재단 — 측면 개방 확보 방법</h2>
+<p>
+시편 폭(25.4 mm) 단위로 개별 랩핑하면 사진처럼 측면까지 감기게 되고, 측면만 나중에 갈아내는
+것은 품질 산포가 크다. 대신 <b>폭 ≥300 mm 광폭 패널</b>에서 두 판을 25.4 mm 겹쳐 놓고
+오버레이를 전폭에 걸쳐 적층한 뒤, 경화 후 25.4 mm 폭 스트립으로 습식 재단한다.
+이렇게 하면 모든 시편의 측면이 균일한 절단면(오버레이 없음)이 되고, 가장자리
+효과가 있는 양단 ≥15 mm는 버린다. Group A(접착) 시편도 동일하게 패널 접착 후
+재단하면 두 그룹의 제작 이력이 일치한다.
+</p>
+
+<figure>
+<svg viewBox="0 0 660 430" role="img" aria-label="패널 재단 배치도">
+  <!-- 패널: 300mm 폭(가로, 1.8px/mm=540px), 177.8mm 길이(세로 320px) -->
+  <rect class="pl"  x="60" y="50"    width="540" height="182.9"/>
+  <rect class="pl2" x="60" y="187.2" width="540" height="182.8"/>
+  <!-- 오버레이 밴드 -->
+  <rect class="ov" x="60" y="141.6" width="540" height="136.8" fill-opacity=".72"/>
+  <line class="dsh" x1="60" y1="187.2" x2="600" y2="187.2"/>
+  <line class="dsh" x1="60" y1="232.9" x2="600" y2="232.9"/>
+  <text class="lb mid" x="330" y="120">상부 판 (177.8 방향 상측)</text>
+  <text class="lb mid" x="330" y="316">하부 판</text>
+  <text class="lba mid" x="330" y="163">오버레이 밴드 (전폭 적층, 길이 ≈76)</text>
+  <text class="lbm mid" x="330" y="212" style="font-size:10px">겹침 25.4</text>
+  <!-- 재단선: x=87 시작, 48px(≈26.7mm 스트립+커프) 간격 10개 -->
+  <g class="cut">
+    <line x1="87"  y1="42" x2="87"  y2="378"/><line x1="135" y1="42" x2="135" y2="378"/>
+    <line x1="183" y1="42" x2="183" y2="378"/><line x1="231" y1="42" x2="231" y2="378"/>
+    <line x1="279" y1="42" x2="279" y2="378"/><line x1="327" y1="42" x2="327" y2="378"/>
+    <line x1="375" y1="42" x2="375" y2="378"/><line x1="423" y1="42" x2="423" y2="378"/>
+    <line x1="471" y1="42" x2="471" y2="378"/><line x1="519" y1="42" x2="519" y2="378"/>
+    <line x1="567" y1="42" x2="567" y2="378"/>
+  </g>
+  <!-- 가장자리 버림 -->
+  <line class="ext" x1="66" y1="60" x2="81" y2="80"/><line class="ext" x1="81" y1="60" x2="66" y2="80"/>
+  <line class="ext" x1="573" y1="60" x2="594" y2="80"/><line class="ext" x1="594" y1="60" x2="573" y2="80"/>
+  <text class="lbm" x="60" y="396">✕ 양 가장자리 ≥15 mm 버림 (함침 불균일 구간)</text>
+  <!-- 치수: 스트립 폭 -->
+  <line class="dim" x1="87" y1="34" x2="135" y2="34"/>
+  <text class="d mid" x="111" y="26">25.4 + 커프</text>
+  <!-- 패널 폭 -->
+  <line class="ext" x1="60" y1="372" x2="60" y2="414"/><line class="ext" x1="600" y1="372" x2="600" y2="414"/>
+  <line class="dim" x1="60" y1="410" x2="600" y2="410"/>
+  <text class="d mid" x="330" y="424">패널 폭 ≥300 → 시편 10개 + α</text>
+  <!-- B-B 단면 위치 -->
+  <line class="dsh" x1="46" y1="210" x2="60" y2="210"/><line class="dsh" x1="600" y1="210" x2="614" y2="210"/>
+  <text class="d" x="20" y="214">B</text><text class="d" x="622" y="214">B</text>
+</svg>
+<figcaption><b>Fig.4</b> — 광폭 패널 배치 및 재단 계획 (평면도, 단위 mm).
+청색 파선 = 습식 다이아몬드 휠 재단선. B–B 단면이 Fig.3. Group A용 패널도 동일 배치(오버레이 대신 접착층).</figcaption>
+</figure>
+
+<h3>제작 절차 (Group B)</h3>
+<ol class="step">
+  <li>FRP 판 2매(각 101.6 × ≥300 mm, 2.5t) 준비 — 오버레이 접촉면 폭 약 40 mm 구간 샌딩(#40~80) 후 탈지.</li>
+  <li>평평한 정반 위에서 두 판을 25.4 mm 겹침으로 고정(지그/클램프). 겹침면은 접착제 없이 수지 웨팅만.</li>
+  <li>겹침 단차 양측에 수지 퍼티 필렛 시공.</li>
+  <li>한 면에 오버레이 적층(예: CSM450 × 3, 폭 전체 × 길이 ≈76 mm), 탈포 롤링. 겔화 후 뒤집어 반대면 동일 적층.</li>
+  <li>규정 조건 양생, 경화도 확인(Barcol 경도 등).</li>
+  <li>습식 다이아몬드 휠로 25.4 ± 0.25 mm 폭 스트립 재단. 양 가장자리 ≥15 mm 폐기, 절단면 버 제거.</li>
+  <li>시편별 폭·두께(모재부/겹침부) 실측 기록, 식별 표기.</li>
+</ol>
+
+<!-- ───────────────────────── 5. 시험 조건 ───────────────────────── -->
+<h2><span class="no">5</span>시험 조건 및 결과 처리 (ASTM D5868)</h2>
+<div class="grid2">
+<table class="spec">
+  <caption>시험 조건</caption>
+  <tr><td>크로스헤드 속도</td><td>13 mm/min (0.5 in/min)</td></tr>
+  <tr><td>표준 상태</td><td>23 ± 2 °C · 50 ± 10 %RH</td></tr>
+  <tr><td>그립</td><td>물림 25~38 mm + 정렬 스페이서</td></tr>
+  <tr><td>시편 수</td><td>그룹당 n ≥ 5</td></tr>
+  <tr><td>기록</td><td>최대하중, 하중-변위 곡선, 파괴모드</td></tr>
+</table>
+<table class="spec">
+  <caption>결과 처리</caption>
+  <tr><td>겉보기 전단강도</td><td>τ = F_max / 645.16 mm² (양 그룹 동일 기준)</td></tr>
+  <tr><td>폭당 하중</td><td>F_max / 실측 폭 (kN/25.4 mm) 병기</td></tr>
+  <tr><td>파괴모드 분류</td><td>ASTM D5573 (AF/CF/FT/LFT/SF 등)</td></tr>
+  <tr><td>통계</td><td>평균 · 표준편차 · CV</td></tr>
+</table>
+</div>
+
+<!-- ───────────────────────── 6. 유의사항 ───────────────────────── -->
+<h2><span class="no">6</span>유의사항</h2>
+<ul class="pt">
+  <li><b>비교의 성격:</b> Group B의 τ는 접착층의 순수 전단강도가 아니라 "오버레이 조인트의 겉보기 강도"다.
+      오버레이는 하중을 더 넓은 면적(연장부 포함)으로 전달하므로, 결과는 재료 물성 비교가 아닌
+      <b>조인트 공법 간 비교</b>로 해석한다. 파괴모드(오버레이 박리, 층간 전단, 모재 인장 등)를 반드시 함께 보고.</li>
+  <li><b>그립 간섭:</b> Group B는 겹침부 두께가 ≈9.8 mm로 증가하지만 오버레이가 그립까지 닿지 않으므로
+      그립 스페이서는 Group A와 동일하게 모재 두께 기준으로 맞춘다.</li>
+  <li><b>측면 상태:</b> 재단면(측면)의 오버레이 층간 노출은 본 시험 목적상 의도된 상태다. 절단 시 발열·치핑을
+      피하기 위해 반드시 습식 절단하고, 절단면 결함(백화, 층간 벌어짐)이 있는 시편은 제외.</li>
+  <li><b>양생 동등성:</b> 두 그룹은 같은 환경에서 양생하고, 시험 전 표준상태에서 최소 40시간 상태조절.</li>
+  <li><b>기록:</b> 접착제 로트/배합비, 수지 로트/경화제량, 각 시편 실측 치수, 시험일 온습도를 성적서에 포함.</li>
+</ul>
+
+<p style="margin-top:36px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px">
+본 문서는 ASTM D5868-01(재승인판) 및 D1002의 시편 형상을 준용한 제작 사양이며, 오버레이 대조군(Group B)은
+표준 외 커스텀 시편이다. 수치 중 "예시" 표기 항목은 현장 공법 사양에 맞춰 확정 후 Rev.1로 갱신할 것.
+</p>
+
+</div>
+</body></html>
